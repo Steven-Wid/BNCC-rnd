@@ -7,14 +7,11 @@ const path = require('path');
 const app = express();
 const PORT = 5000;
 
-// Middleware
 app.use(cors());
 app.use(express.json());
 
-// Data file path
 const dataFilePath = path.join(__dirname, 'data', 'feedback.json');
 
-// Helper function to read data
 const readData = () => {
   try {
     const data = fs.readFileSync(dataFilePath, 'utf8');
@@ -24,7 +21,6 @@ const readData = () => {
   }
 };
 
-// Helper function to write data
 const writeData = (data) => {
   try {
     const dataDir = path.dirname(dataFilePath);
@@ -39,14 +35,10 @@ const writeData = (data) => {
   }
 };
 
-// Initialize data file if it doesn't exist
 if (!fs.existsSync(dataFilePath)) {
   writeData([]);
 }
 
-// Routes
-
-// GET /api/feedback - Get all feedback
 app.get('/api/feedback', (req, res) => {
   try {
     const feedbacks = readData();
@@ -56,7 +48,6 @@ app.get('/api/feedback', (req, res) => {
   }
 });
 
-// POST /api/feedback - Create new feedback
 app.post('/api/feedback', (req, res) => {
   try {
     const { name, email, eventName, division, rating, comment, suggestion } = req.body;
@@ -101,7 +92,6 @@ app.post('/api/feedback', (req, res) => {
   }
 });
 
-// PUT /api/feedback/:id - Update feedback
 app.put('/api/feedback/:id', (req, res) => {
   try {
     const { id } = req.params;
@@ -147,7 +137,6 @@ app.put('/api/feedback/:id', (req, res) => {
   }
 });
 
-// DELETE /api/feedback/:id - Delete feedback
 app.delete('/api/feedback/:id', (req, res) => {
   try {
     const { id } = req.params;
@@ -169,7 +158,6 @@ app.delete('/api/feedback/:id', (req, res) => {
   }
 });
 
-// Start server
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });

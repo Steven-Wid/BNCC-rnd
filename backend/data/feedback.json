@@ -1,0 +1,50 @@
+[
+  {
+    "id": "0d35b3eb-7b46-4369-9120-a589c1fe50c9",
+    "name": "STEVEN WIDJAJA",
+    "email": "steven.widjaja004@binus.ac.id",
+    "eventName": "tes",
+    "division": "LnT",
+    "rating": 4,
+    "comment": "asdadas",
+    "suggestion": "dasdasda",
+    "createdAt": "2025-11-22T15:14:21.790Z",
+    "status": "open"
+  },
+  {
+    "id": "930552d6-93ed-48e7-a7dd-6febd864c500",
+    "name": "Clarencia Augustine",
+    "email": "clarencia.augustine@binus.ac.id",
+    "eventName": "tes",
+    "division": "EEO",
+    "rating": 5,
+    "comment": "asdasd",
+    "suggestion": "asd",
+    "createdAt": "2025-11-22T15:16:44.712Z",
+    "status": "open"
+  },
+  {
+    "id": "9fdb2b4e-daab-4ae4-8be5-906d75b5e96e",
+    "name": "asda",
+    "email": "asdasd@gmail.com",
+    "eventName": "qwe",
+    "division": "LnT",
+    "rating": 3,
+    "comment": "qwr",
+    "suggestion": "1r3",
+    "createdAt": "2025-11-22T15:44:54.884Z",
+    "status": "open"
+  },
+  {
+    "id": "b7c88a51-2ef6-4401-bf0b-7a810d2c720b",
+    "name": "a",
+    "email": "widjaja.steven7@gmail.com",
+    "eventName": "tes",
+    "division": "EEO",
+    "rating": 5,
+    "comment": "asd",
+    "suggestion": "",
+    "createdAt": "2025-11-25T14:02:36.597Z",
+    "status": "open"
+  }
+]

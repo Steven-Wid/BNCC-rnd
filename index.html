@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="logo.png" type="image/x-icon">
+    <title>BNCC Event Feedback</title>
+    <link rel="stylesheet" href="App.css">
+</head>
+<body>
+    <!-- Navigation Button - Fixed positioning -->
+    <div class="nav-button-container">
+        <button class="nav-button" onclick="toggleProjectInfo()">
+            <span>ℹ️ Project Info</span>
+        </button>
+    </div>
+    
+    <!-- Project Info Modal -->
+    <div class="project-info-modal" id="projectInfoModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Feedback App v1.0</h2>
+                <button class="close-btn" onclick="toggleProjectInfo()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="project-subtitle">
+                    BNCC Rolling Week Example Project
+                </div>
+                
+                <div class="section">
+                    <h3>📄 Pages</h3>
+                    <div class="pages-grid">
+                        <div class="page-card active">
+                            <div class="page-icon">📝</div>
+                            <div class="page-info">
+                                <strong>Feedback Form</strong>
+                                <span>Submit new feedback</span>
+                            </div>
+                            <div class="status-badge active">Active</div>
+                        </div>
+                        <div class="page-card">
+                            <div class="page-icon">⚙️</div>
+                            <div class="page-info">
+                                <strong>Admin Panel</strong>
+                                <span>Manage feedback submissions</span>
+                            </div>
+                            <a href="admin.html" class="nav-link">Open</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h3>🔗 Project Info</h3>
+                    <div class="info-item">
+                        <strong>API Docs:</strong>
+                        <button class="docs-btn" onclick="openAPIDocs()">Open Docs</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background Animation -->
+    <div class="bg-animation">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+        <header class="form-header">
+            <div class="logo">
+                <img src="logo.png" alt="BNCC Logo">
+            </div>
+            <h1>Event Feedback Form</h1>
+            <p>Please share your feedback about the event.</p>
+            <p>Your input helps us improve future events.</p>
+        </header>
+
+        <div class="progress-container">
+            <div class="progress-steps">
+                <div class="step active" data-step="1">
+                    <span class="step-number">1</span>
+                    <span>Personal</span>
+                </div>
+                <div class="step" data-step="2">
+                    <span class="step-number">2</span>
+                    <span>Event</span>
+                </div>
+                <div class="step" data-step="3">
+                    <span class="step-number">3</span>
+                    <span>Feedback</span>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+        </div>
+
+        <form id="feedbackForm" class="feedback-card">
+            <!-- Section 1: Personal Information -->
+            <section class="form-section active" data-section="1">
+                <div class="section-title">
+                    <div class="section-icon">👤</div>
+                    <div>
+                        <h2>Personal Information</h2>
+                        <p>Tell us a bit about yourself</p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <div class="input-wrapper">
+                        <span class="icon">✨</span>
+                        <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <div class="input-wrapper">
+                        <span class="icon">📧</span>
+                        <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="division">Division</label>
+                    <div class="input-wrapper">
+                        <span class="icon">🏢</span>
+                        <select id="division" name="division" required>
+                            <option value="" disabled selected>Select your division</option>
+                            <option value="LnT">Learning & Training (LnT)</option>
+                            <option value="EEO">External Events & Operations (EEO)</option>
+                            <option value="PR">Public Relations (PR)</option>
+                            <option value="HRD">Human Resource Development (HRD)</option>
+                            <option value="RnD">Research and Development (RnD)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button type="button" class="btn btn-primary" onclick="nextSection()">
+                        Continue <span>→</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Section 2: Event Information -->
+            <section class="form-section" data-section="2">
+                <div class="section-title">
+                    <div class="section-icon">🎉</div>
+                    <div>
+                        <h2>Event Information</h2>
+                        <p>Which event are you reviewing?</p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="eventName">Event Name</label>
+                    <div class="input-wrapper">
+                        <span class="icon">📅</span>
+                        <input type="text" id="eventName" name="eventName" placeholder="Enter the event name" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Overall Rating</label>
+                    <p class="hint">How would you rate this event overall?</p>
+                    <div class="rating-grid">
+                        <label class="rating-card">
+                            <input type="radio" name="rating" value="1" required>
+                            <div class="rating-content">
+                                <span class="rating-emoji">😟</span>
+                                <span class="rating-label">1 - Poor</span>
+                            </div>
+                        </label>
+                        <label class="rating-card">
+                            <input type="radio" name="rating" value="2">
+                            <div class="rating-content">
+                                <span class="rating-emoji">😕</span>
+                                <span class="rating-label">2 - Fair</span>
+                            </div>
+                        </label>
+                        <label class="rating-card">
+                            <input type="radio" name="rating" value="3">
+                            <div class="rating-content">
+                                <span class="rating-emoji">🙂</span>
+                                <span class="rating-label">3 - Good</span>
+                            </div>
+                        </label>
+                        <label class="rating-card">
+                            <input type="radio" name="rating" value="4">
+                            <div class="rating-content">
+                                <span class="rating-emoji">😄</span>
+                                <span class="rating-label">4 - Very Good</span>
+                            </div>
+                        </label>
+                        <label class="rating-card">
+                            <input type="radio" name="rating" value="5">
+                            <div class="rating-content">
+                                <span class="rating-emoji">🤩</span>
+                                <span class="rating-label">5 - Excellent</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button type="button" class="btn btn-secondary" onclick="prevSection()">
+                        <span>←</span> Back
+                    </button>
+                    <button type="button" class="btn btn-primary" onclick="nextSection()">
+                        Continue <span>→</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Section 3: Feedback -->
+            <section class="form-section" data-section="3">
+                <div class="section-title">
+                    <div class="section-icon">💬</div>
+                    <div>
+                        <h2>Your Feedback</h2>
+                        <p>Share your thoughts with us</p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="comment">Comments</label>
+                    <p class="hint">What did you think about the event? Share your thoughts and experiences.</p>
+                    <textarea id="comment" name="comment" placeholder="Share your thoughts about the event..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="suggestion">Suggestions for Improvement</label>
+                    <p class="hint">How can we make future events better? Your suggestions are valuable to us.</p>
+                    <textarea id="suggestion" name="suggestion" placeholder="Share your suggestions for improvement..."></textarea>
+                </div>
+
+                <div class="btn-group">
+                    <button type="button" class="btn btn-secondary" onclick="prevSection()">
+                        <span>←</span> Back
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        Submit Feedback 🚀
+                    </button>
+                </div>
+            </section>
+
+            <!-- Success State -->
+            <div class="success-state">
+                <div class="success-icon">✓</div>
+                <h2>Thank You! 🎉</h2>
+                <p>Your feedback has been submitted successfully.<br>We appreciate your input!</p>
+                <button type="button" class="btn btn-primary" onclick="resetForm()">
+                    Submit Another Response
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script src="App.js"></script>
+</body>
+</html>
